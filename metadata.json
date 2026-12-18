@@ -1,0 +1,6 @@
+{
+  "name": "Chatify",
+  "description": "Private end-to-end encrypted messaging, group chats, voice and video calls, status updates, and offline sync with customizable themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

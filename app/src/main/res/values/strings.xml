@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Chatify</string>
+    <string name="tagline">Private conversations, fluidly encrypted.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="e2ee_badge">End-to-End Encrypted</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_updates">Status</string>
+    <string name="nav_calls">Calls</string>
+    <string name="nav_settings">Settings</string>
+    <string name="search_chats">Search encrypted chats</string>
+    <string name="message_placeholder">Message</string>
+    <string name="offline_mode_banner">Offline queue active · messages send on reconnect</string>
+    <string name="new_chat">New Chat</string>
+    <string name="new_group">New Group</string>
+    <string name="notification_channel_name">Encrypted Messages</string>
+    <string name="notification_channel_desc">Alerts for new Chatify messages and calls</string>
+    <string name="backup_vault_title">Encrypted Cloud Backup</string>
+    <string name="devices_title">Linked Devices</string>
+    <string name="search_chats_or_phone">Search name or phone number</string>
+    <string name="phone_chat_tab">By Phone</string>
+    <string name="add_phone_number">Add phone number</string>
+    <string name="phone_not_on_chatify">This number isn\'t on Chatify yet.</string>
+</resources>

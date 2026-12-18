@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Owner-private Chatify account preferences, encryption identity metadata, and privacy toggles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the account owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "Private Google account email." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL." },
+        "presenceIndicator": { "type": "string", "enum": ["ONLINE", "FOCUS", "AWAY", "ENCRYPTED", "DND"] },
+        "customStatusText": { "type": "string", "description": "Short custom presence note." },
+        "selectedTheme": { "type": "string", "enum": ["ios_whatsapp_light", "ios_whatsapp_dark", "obsidian_emerald", "daylight_sage", "midnight_indigo", "rose_quartz"] },
+        "phoneNumber": { "type": "string", "description": "Optional E.164 phone number (+countrycode + number)." },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "lastSeenVisible": { "type": "boolean" },
+        "backupEnabled": { "type": "boolean" },
+        "publicKey": { "type": "string", "description": "Base64-encoded RSA-2048 public key for E2EE key wrapping." },
+        "safetyFingerprint": { "type": "string", "description": "Formatted SHA-256 identity key fingerprint." },
+        "lastBackupAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest encrypted backup." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "presenceIndicator", "selectedTheme", "readReceiptsEnabled", "lastSeenVisible", "backupEnabled", "publicKey", "safetyFingerprint", "createdAt", "updatedAt"]
+    },
+    "DirectoryEntry": {
+      "title": "DirectoryEntry",
+      "description": "Public discoverable profile without PII for establishing E2EE chats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "presenceIndicator": { "type": "string", "enum": ["ONLINE", "FOCUS", "AWAY", "ENCRYPTED", "DND"] },
+        "customStatusText": { "type": "string" },
+        "publicKey": { "type": "string" },
+        "safetyFingerprint": { "type": "string" },
+        "phoneNumber": { "type": "string", "description": "Optional E.164 phone number for discovery." },
+        "discoverable": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "presenceIndicator", "publicKey", "safetyFingerprint", "discoverable", "updatedAt"]
+    },
+    "PhoneDirectoryEntry": {
+      "title": "PhoneDirectoryEntry",
+      "description": "Exact-match phone lookup document keyed by p_<digits> (no bulk listing allowed).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "phoneNumber": { "type": "string", "description": "Strict E.164 phone number." },
+        "presenceIndicator": { "type": "string", "enum": ["ONLINE", "FOCUS", "AWAY", "ENCRYPTED", "DND"] },
+        "publicKey": { "type": "string" },
+        "safetyFingerprint": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "phoneNumber", "presenceIndicator", "publicKey", "safetyFingerprint", "updatedAt"]
+    },
+    "LinkedDevice": {
+      "title": "LinkedDevice",
+      "description": "Device session authorized for multi-device encrypted messaging.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "platform": { "type": "string" },
+        "keyFingerprint": { "type": "string" },
+        "active": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "deviceName", "platform", "keyFingerprint", "active", "lastActiveAt", "createdAt"]
+    },
+    "CloudBackup": {
+      "title": "CloudBackup",
+      "description": "Zero-knowledge encrypted cloud backup snapshot metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationCount": { "type": "integer" },
+        "messageCount": { "type": "integer" },
+        "encryptionAlgorithm": { "type": "string" },
+        "encryptedDigest": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationCount", "messageCount", "encryptionAlgorithm", "encryptedDigest", "sizeBytes", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Encrypted 1:1 or group conversation with wrapped AES-256 session keys.",
+      "type": "object",
+      "properties": {
+        "groupChat": { "type": "boolean" },
+        "title": { "type": "string" },
+        "avatarAccent": { "type": "string" },
+        "peerPhoneNumber": { "type": "string", "description": "Optional E.164 phone number for direct phone chats." },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "memberWrappedKeys": { "type": "object" },
+        "lastMessageCiphertext": { "type": "string" },
+        "lastMessageIv": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "IMAGE", "LINK", "VOICE", "SYSTEM"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupChat", "title", "avatarAccent", "memberUids", "adminUids", "memberNames", "memberWrappedKeys", "lastMessageType", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "End-to-end encrypted message stored inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "LINK", "VOICE", "SYSTEM"] },
+        "ciphertext": { "type": "string" },
+        "iv": { "type": "string" },
+        "mediaCiphertext": { "type": "string" },
+        "mediaIv": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyPreviewCiphertext": { "type": "string" },
+        "replyPreviewIv": { "type": "string" },
+        "deliveryState": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "reactions": { "type": "object" },
+        "edited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "memberUids", "senderId", "senderName", "messageType", "ciphertext", "iv", "deliveryState", "edited", "createdAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "Encrypted 24-hour status update shared with selected contacts.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "viewerUids": { "type": "array" },
+        "viewedByUids": { "type": "array" },
+        "ciphertext": { "type": "string" },
+        "iv": { "type": "string" },
+        "mediaCiphertext": { "type": "string" },
+        "mediaIv": { "type": "string" },
+        "accentHex": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["TEXT", "IMAGE"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "viewerUids", "viewedByUids", "ciphertext", "iv", "accentHex", "mediaType", "createdAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "End-to-end encrypted voice or video call signaling and history entry.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "conversationTitle": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "callState": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED", "MISSED"] },
+        "durationSeconds": { "type": "integer" },
+        "encryptionKeyHash": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "participantUids", "conversationTitle", "callType", "callState", "durationSeconds", "encryptionKeyHash", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-private user settings, presence, and encryption identity."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryEntry" },
+      "description": "Public discoverable directory profile (no email/PII)."
+    },
+    "/phoneDirectory/{phoneKey}": {
+      "schema": { "$ref": "#/entities/PhoneDirectoryEntry" },
+      "description": "Exact-match phone lookup index (allow get only; allow list disabled)."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/LinkedDevice" },
+      "description": "Owner's linked devices for multi-device messaging."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/CloudBackup" },
+      "description": "Owner's encrypted cloud backup snapshots."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Member-scoped encrypted direct and group chats."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Denormalized member-scoped encrypted messages."
+    },
+    "/statusUpdates/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusUpdate" },
+      "description": "Viewer-scoped encrypted status updates."
+    },
+    "/callLogs/{callId}": {
+      "schema": { "$ref": "#/entities/CallLog" },
+      "description": "Participant-scoped encrypted call signaling and history logs."
+    }
+  }
+}
